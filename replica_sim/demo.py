@@ -1,4 +1,4 @@
-"""Контрольний приклад із технічного завдання. Запуск: python3 -m replica_sim.demo."""
+"""Запуск: python3 -m replica_sim.demo."""
 
 from argparse import ArgumentParser
 
