@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 from statistics import mean, median, stdev
 import sys
@@ -198,6 +199,16 @@ def descriptive(values):
     }
 
 
+def input_hashes(paths, project_root):
+    """Ключі manifest відносні до кореня проєкту, без локальних абсолютних шляхів."""
+    entries = {
+        Path(os.path.relpath(path.resolve(), project_root.resolve())).as_posix():
+        hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in paths
+    }
+    return dict(sorted(entries.items()))
+
+
 def paired_rows(baseline):
     lookup = {(r["scenario_id"], r["variant"], r["policy"]): r for r in baseline}
     grouped = defaultdict(list)
@@ -269,7 +280,7 @@ def main():
         "routing": "fixed minimum-hop routes; non-pipelined channel service",
         "sensitivity_runs": len(sensitivity), "failure_cases": len(failures),
         "counterexample": example_id,
-        "sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)},
+        "sha256": input_hashes(inputs, Path(__file__).resolve().parent.parent),
     }
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(f"Збережено {len(sensitivity)} прогонів чутливості та {len(failures)} перевірок відмов.")
