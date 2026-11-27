@@ -2,12 +2,21 @@ from pathlib import Path
 import unittest
 
 from replica_sim.extended_analysis import (
-    components, cost_rows, descriptive, load_scenarios, paired_rows, read_csv,
+    components, cost_rows, descriptive, input_hashes, load_scenarios, paired_rows, read_csv,
 )
 from replica_sim.topology import Topology
 
 
 class ExtendedAnalysisTests(unittest.TestCase):
+    def test_manifest_uses_project_relative_paths(self):
+        import hashlib
+        project = Path(__file__).resolve().parents[1]
+        source = Path(__file__)
+        hashes = input_hashes([source], project)
+        self.assertEqual(hashes, {
+            "tests/test_extended_analysis.py": hashlib.sha256(source.read_bytes()).hexdigest(),
+        })
+
     def test_costs_have_equal_ports_but_different_conditional_lengths(self):
         lookup = {(r["servers"], r["variant"]): r for r in cost_rows()}
         for count in (16, 32, 64, 128, 256, 512):
