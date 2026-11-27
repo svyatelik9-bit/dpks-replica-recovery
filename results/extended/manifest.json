@@ -1,0 +1,29 @@
+{
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "slow_channel_durations": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "routing": "fixed minimum-hop routes; non-pipelined channel service",
+  "sensitivity_runs": 4176,
+  "failure_cases": 673,
+  "counterexample": "64-mixed-12-107",
+  "sha256": {
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/__init__.py": "7d1bda4c10c96466965a2c42dd2b49d3a8c9f5b867ca2c99242cb35b8c541fe0",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/demo.py": "ba970e39be497ac95f78cfd075dc8732142c629c6c72198de37a239d8d6cca8d",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/exchange.py": "585bb5d8477af7fac635cd9c898946e32c2c3be4edc556fbed69bedb1daf4c30",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/experiments.py": "1bd038b147acb518b76f557b66f68b95efeaddb1c8b4e1505f0fbd468e369e78",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/extended_analysis.py": "33fd8e4a475adb72dfc54964a94bb04adeb2e7ef17bc1bcd9b81d25437195a82",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/figures.py": "31b94470b0b3e23d11ab0a40ed80a582994b64c648431364cb4e13972d11deb8",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/metrics.py": "0f817660490901de16fee6d9673e3e3dc0057ff87d961506a72ce46f9a26a45d",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/recovery.py": "78d6d77b301789f61a31198dfc33f010678cc1ce3624a6c4eefdfade206a9cf5",
+    "/home/ihor/Desktop/Курсова_робота/replica_sim/topology.py": "b19250f1361e086ac3b4154b094421e2421fd96b5daff365b6e7391af0a7d664",
+    "results/recovery/runs.csv": "a5dbe8fdd73d2142e20896c986565085c643d4a36d21949370ec2f1c8f7923c9",
+    "results/recovery/scenarios.csv": "189dba8fa37c4af050756d3cf8c11a286616acfa75a6a7567c85749bfb3388ad",
+    "results/recovery/summary.csv": "366b940677a6e3d7b3f5dab46dfc910b9922ee6ad91468b3db264adc1e2a128e"
+  }
+}

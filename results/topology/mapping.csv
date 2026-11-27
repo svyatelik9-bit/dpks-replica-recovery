@@ -1,0 +1,13 @@
+servers,variant,mapped_shortcuts,max_path_length,mean_shortcut_path_length,max_paths_per_tree_edge
+16,A,2,4,4.0,3
+16,B,2,2,2.0,2
+32,A,4,4,4.0,3
+32,B,4,2,2.0,2
+64,A,8,4,4.0,3
+64,B,8,2,2.0,2
+128,A,16,4,4.0,3
+128,B,16,2,2.0,2
+256,A,32,4,4.0,3
+256,B,32,2,2.0,2
+512,A,64,4,4.0,3
+512,B,64,2,2.0,2
